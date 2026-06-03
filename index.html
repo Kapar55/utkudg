@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mutlu Yıllar Utku 🎂</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fdf4ff;
+    padding: 2rem 1rem;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle, #c084fc33 1.5px, transparent 1.5px),
+      radial-gradient(circle, #f472b622 1.5px, transparent 1.5px);
+    background-size: 32px 32px, 64px 64px;
+    background-position: 0 0, 16px 16px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #app {
+    width: 100%;
+    max-width: 540px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .screen { display: none; animation: popIn 0.45s cubic-bezier(.34,1.56,.64,1); }
+  .screen.active { display: block; }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.92) translateY(16px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 2.25rem 2rem 2rem;
+    border: 2px solid #f3e8ff;
+    box-shadow: 0 8px 40px #a855f720, 0 2px 8px #f472b615;
+  }
+
+  .card-header { text-align: center; margin-bottom: 1.75rem; }
+
+  .balloon-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+
+  .balloon {
+    width: 34px;
+    height: 44px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    position: relative;
+    animation: sway 2.5s ease-in-out infinite;
+  }
+  .balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 10px;
+    background: #aaa;
+  }
+  .balloon:nth-child(1) { background: #f472b6; animation-delay: 0s; }
+  .balloon:nth-child(2) { background: #a78bfa; animation-delay: 0.3s; }
+  .balloon:nth-child(3) { background: #34d399; animation-delay: 0.6s; }
+  .balloon:nth-child(4) { background: #fbbf24; animation-delay: 0.9s; }
+  .balloon:nth-child(5) { background: #60a5fa; animation-delay: 0.15s; }
+
+  @keyframes sway {
+    0%,100% { transform: rotate(-4deg); }
+    50%      { transform: rotate(4deg); }
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 99px;
+    background: linear-gradient(135deg, #f472b6, #a78bfa);
+    color: #fff;
+    margin-bottom: 0.75rem;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #a855f7, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: #6b7280;
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+  }
+
+  .info-box {
+    background: linear-gradient(135deg, #fdf4ff, #fce7f3);
+    border: 1.5px dashed #e879f9;
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    font-size: 14px;
+    color: #7c3aed;
+    margin-bottom: 1.75rem;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-weight: 600;
+  }
+  .info-box i { font-size: 20px; flex-shrink: 0; color: #ec4899; }
+
+  .btn-main {
+    width: 100%;
+    padding: 0.9rem 1.5rem;
+    font-size: 16px;
+    font-weight: 800;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #a855f7, #ec4899);
+    color: #fff;
+    letter-spacing: 0.02em;
+  }
+  .btn-main:hover { opacity: 0.88; }
+  .btn-main:active { transform: scale(0.97); }
+
+  .btn-secondary {
+    width: 100%;
+    padding: 0.8rem 1.5rem;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 14px;
+    border: 2px solid #e9d5ff;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: 'Nunito', sans-serif;
+    background: #fdf4ff;
+    color: #7c3aed;
+  }
+  .btn-secondary:hover { background: #f3e8ff; }
+  .btn-secondary:active { transform: scale(0.97); }
+
+  .progress-area { margin-bottom: 1.5rem; }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .progress-num { font-size: 13px; font-weight: 700; color: #a855f7; }
+
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: #f3e8ff;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #a855f7, #ec4899);
+    border-radius: 99px;
+    transition: width 0.5s cubic-bezier(.34,1.56,.64,1);
+  }
+
+  .question-card {
+    background: linear-gradient(135deg, #fdf4ff, #fce7f3);
+    border-radius: 16px;
+    padding: 1.4rem 1.25rem;
+    margin-bottom: 1.5rem;
+    border: 1.5px solid #f3e8ff;
+  }
+  .question-num {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #d946ef;
+    margin-bottom: 8px;
+  }
+  .question-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f2937;
+    line-height: 1.45;
+  }
+
+  .answer-input {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    font-size: 15px;
+    font-weight: 600;
+    border: 2px solid #e9d5ff;
+    border-radius: 12px;
+    background: #fff;
+    color: #1f2937;
+    font-family: 'Nunito', sans-serif;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    margin-bottom: 0.75rem;
+  }
+  .answer-input:focus { border-color: #a855f7; }
+  .answer-input.correct { border-color: #10b981; background: #f0fdf4; color: #065f46; }
+  .answer-input.wrong   { border-color: #f43f5e; background: #fff1f2; color: #881337; }
+
+  .feedback {
+    min-height: 22px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 8px;
+    padding: 0 4px;
+  }
+  .feedback.correct { color: #10b981; }
+  .feedback.wrong   { color: #f43f5e; }
+
+  .dot-row {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #e9d5ff;
+    transition: background 0.3s;
+  }
+  .dot.done { background: linear-gradient(135deg, #a855f7, #ec4899); }
+
+  .confetti-row {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 1rem;
+    letter-spacing: 4px;
+    animation: bounce 0.6s ease infinite alternate;
+  }
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-6px); }
+  }
+
+  .win-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #f59e0b, #ef4444, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+  }
+
+  .win-subtitle {
+    text-align: center;
+    font-size: 15px;
+    color: #6b7280;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+  }
+
+  .gift-box {
+    background: linear-gradient(135deg, #fdf4ff, #fff7ed);
+    border: 2px dashed #f59e0b;
+    border-radius: 18px;
+    padding: 1.5rem 1.25rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+  .gift-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #f59e0b;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .gift-label i { font-size: 16px; }
+  .gift-text {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1f2937;
+    line-height: 1.7;
+  }
+  .gift-text .highlight {
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- INTRO -->
+  <div class="screen active" id="screen-intro">
+    <div class="card">
+      <div class="card-header">
+        <div class="balloon-row">
+          <div class="balloon"></div><div class="balloon"></div><div class="balloon"></div>
+          <div class="balloon"></div><div class="balloon"></div>
+        </div>
+        <div class="badge">iyi ki doğdun</div>
+        <h1>İyi ki varsın Utku!</h1>
+        <p style="font-size:15px; color:#6b7280; font-weight:600; margin-top:4px;">Seni çok seviyorum. 🧡</p>
+      </div>
+      <p class="subtitle">
+        Bu özel gün için sana küçük bir sürpriz hazırladım. 10 soruyu doğru cevaplarsan hediyeni nerede sakladığımı öğreneceksin.
+      </p>
+      <div class="info-box">
+        <i class="ti ti-gift"></i>
+        <span>10 doğru cevap = hediyenin sırrı açıklanır!</span>
+      </div>
+      <button class="btn-main" onclick="startGame()">
+        Hadi başlayalım <i class="ti ti-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- QUESTION -->
+  <div class="screen" id="screen-question">
+    <div class="card">
+      <div class="progress-area">
+        <div class="progress-meta">
+          <span class="progress-num" id="progress-label">Soru 1 / 10</span>
+          <span style="font-size:13px;color:#9ca3af;font-weight:600" id="progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="dot-row" id="dot-row"></div>
+      <div class="question-card">
+        <div class="question-num" id="question-num">Soru 1</div>
+        <div class="question-text" id="question-text">Yükleniyor...</div>
+      </div>
+      <input class="answer-input" id="answer-input" type="text" placeholder="Cevabını buraya yaz..."
+        autocomplete="off" onkeydown="if(event.key==='Enter') checkAnswer()" />
+      <div class="feedback" id="feedback"></div>
+      <button class="btn-main" id="submit-btn" onclick="checkAnswer()">
+        Kontrol et <i class="ti ti-check"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- WIN -->
+  <div class="screen" id="screen-win">
+    <div class="card">
+      <div class="confetti-row">🎉🎂🎊</div>
+      <div class="win-title">Tüm soruları bildin!</div>
+      <p class="win-subtitle">Hak ettin, işte sürprizin:</p>
+      <div class="gift-box">
+        <div class="gift-label">
+          <i class="ti ti-map-pin"></i>
+          hediyenin yeri
+        </div>
+        <div class="gift-text">
+          <span class="highlight">Arabanın arka koltuğunda</span> seni bekliyorum. 🎁<br><br>
+          Arabanın anahtarı da <span class="highlight">mutfakta üst çekmecesinde.</span>
+        </div>
+      </div>
+      <button class="btn-secondary" onclick="resetGame()">
+        <i class="ti ti-refresh"></i> Baştan oyna
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  { q: "Benim hayatımda ilk beraber uyuduğum köpeğin adı neydi?", a: "alice" },
+  { q: "Senin nefret ettiğin içecek nedir?", a: "süt" },
+  { q: "Çeyreği 4 olan sayının yarısı kaçtır?", a: "8" },
+  { q: "En sevdiğim 2. tatlı ne?", a: "sufle" },
+  { q: "İnstagramda bana attığın ilk yorumdaki kelime harfi harfine neydi?", a: "hamsicannn" },
+  { q: "Kuşadasındaki bankımızın rengi?", a: "sarı" },
+  { q: "Kızım olursa ismini ne koymak istiyorum?", a: "zeliha" },
+  { q: "Rahmetli yeşil muhabbet kuşumun ismi neydi?", a: "cengaver" },
+  { q: "Rehberimde ne diye kayıtlısın?", a: "utkum" },
+  { q: "Anadolu Kavağına gittiğimiz güne puanım kaçtı?", a: "8.1" }
+];
+
+let current = 0, attempts = 0;
+
+function normalize(s) {
+  return s.trim().toLowerCase()
+    .replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ş/g,'s')
+    .replace(/ç/g,'c').replace(/ö/g,'o').replace(/ü/g,'u');
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function buildDots() {
+  const row = document.getElementById('dot-row');
+  row.innerHTML = '';
+  questions.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i < current ? ' done' : '');
+    d.id = 'dot-' + i;
+    row.appendChild(d);
+  });
+}
+
+function startGame() {
+  current = 0; attempts = 0;
+  loadQuestion();
+  showScreen('screen-question');
+}
+
+function loadQuestion() {
+  buildDots();
+  document.getElementById('question-num').textContent = 'Soru ' + (current + 1);
+  document.getElementById('question-text').textContent = questions[current].q;
+  const inp = document.getElementById('answer-input');
+  inp.value = ''; inp.className = 'answer-input'; inp.disabled = false;
+  const fb = document.getElementById('feedback');
+  fb.innerHTML = ''; fb.className = 'feedback';
+  const btn = document.getElementById('submit-btn');
+  btn.innerHTML = 'Kontrol et <i class="ti ti-check"></i>';
+  btn.onclick = checkAnswer;
+  const pct = Math.round((current / questions.length) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('progress-label').textContent = 'Soru ' + (current+1) + ' / ' + questions.length;
+  setTimeout(() => inp.focus(), 80);
+}
+
+function checkAnswer() {
+  const inp = document.getElementById('answer-input');
+  if (!inp.value.trim()) return;
+  const correct = normalize(questions[current].a);
+  const user = normalize(inp.value);
+  if (user === correct) {
+    inp.className = 'answer-input correct';
+    inp.disabled = true;
+    const fb = document.getElementById('feedback');
+    fb.className = 'feedback correct';
+    fb.innerHTML = '<i class="ti ti-circle-check"></i> Harika, doğru cevap!';
+    const d = document.getElementById('dot-' + current);
+    if (d) d.classList.add('done');
+    const btn = document.getElementById('submit-btn');
+    const isLast = current >= questions.length - 1;
+    btn.innerHTML = (isLast ? 'Hediyeyi gör' : 'Sonraki soru') + ' <i class="ti ti-arrow-right"></i>';
+    btn.onclick = nextQuestion;
+    attempts = 0;
+  } else {
+    attempts++;
+    inp.className = 'answer-input wrong';
+    const fb = document.getElementById('feedback');
+    fb.className = 'feedback wrong';
+    const hint = questions[current].a[0].toUpperCase();
+    fb.innerHTML = attempts >= 3
+      ? '<i class="ti ti-alert-circle"></i> Yanlış. İpucu: "' + hint + '" harfiyle başlıyor.'
+      : '<i class="ti ti-x"></i> Yanlış, tekrar dene!';
+    setTimeout(() => { if (!inp.disabled) inp.className = 'answer-input'; }, 650);
+    inp.select();
+  }
+}
+
+function nextQuestion() {
+  current++;
+  if (current >= questions.length) {
+    document.getElementById('progress-fill').style.width = '100%';
+    document.getElementById('progress-pct').textContent = '100%';
+    setTimeout(() => showScreen('screen-win'), 300);
+  } else {
+    loadQuestion();
+  }
+}
+
+function resetGame() { startGame(); }
+</script>
+</body>
+</html>
